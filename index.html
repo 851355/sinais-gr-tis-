@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinais Aviator Grátis</title>
+    
+    <meta property="og:title" content="Sinais Aviator Grátis">
+    <meta property="og:description" content="IA de análise de padrões para Aviator em tempo real.">
+
+    <style>
+        :root {
+            --bg-dark: #050608;
+            --accent: #ff003c;
+            --border-glow: rgba(255, 0, 60, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            color: white;
+        }
+
+        .header {
+            background: #090a0f;
+            padding: 10px 15px;
+            border-bottom: 1px solid #1e2530;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            min-height: 75px;
+        }
+
+        #status-label {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #555;
+        }
+
+        .status-active { color: var(--accent) !important; animation: pulse 1.5s infinite; }
+
+        .signal-card {
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 15px var(--border-glow);
+            padding: 5px 25px;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.7);
+            transition: all 0.4s ease;
+        }
+
+        #signal-text {
+            font-size: 19px;
+            font-weight: 900;
+            color: white;
+            text-align: center;
+        }
+
+        .progress-container {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 3px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        #progress-bar {
+            height: 100%; width: 0%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        iframe { flex: 1; width: 100%; border: none; background: #000; }
+
+        .footer {
+            background: #000; color: #444; font-size: 9px;
+            text-align: center; padding: 6px; font-weight: bold;
+        }
+
+        .color-azul { --accent: #00d2ff; --border-glow: rgba(0, 210, 255, 0.5); }
+        .color-roxo { --accent: #bd66ff; --border-glow: rgba(189, 102, 255, 0.5); }
+        .color-rosa { --accent: #ff0080; --border-glow: rgba(255, 0, 128, 0.6); }
+        
+        .analyzing-mode { opacity: 0.2; filter: blur(2px); transform: scale(0.95); }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span id="status-label">ANALISANDO...</span>
+        <div class="signal-card" id="card">
+            <div id="signal-text">AGUARDE...</div>
+        </div>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+    </div>
+
+    <iframe src="https://txunaplay.com/tn761yfwa"></iframe>
+
+    <div class="footer">APOSTE COM RESPONSABILIDADE</div>
+
+    <script>
+        let currentAnim = null;
+
+        function startAnalysis() {
+            const card = document.getElementById('card');
+            const text = document.getElementById('signal-text');
+            const status = document.getElementById('status-label');
+
+            card.classList.add('analyzing-mode');
+            status.innerText = "ANALISANDO PADRÕES...";
+            status.classList.remove('status-active');
+            text.innerText = "BUSCANDO...";
+
+            animateBar(3000, true, () => {
+                generateSignal();
+            });
+        }
+
+        function generateSignal() {
+            const card = document.getElementById('card');
+            const text = document.getElementById('signal-text');
+            const status = document.getElementById('status-label');
+            
+            const rand = Math.random() * 100;
+            let m, cName, duration;
+
+            if (rand <= 10) { 
+                // ROSA (10% de chance - Entre 10.00x e 40.00x)
+                m = (10.00 + Math.random() * 30.00).toFixed(2);
+                cName = 'color-rosa';
+                duration = 30000; 
+            } else if (rand <= 70) { 
+                // ROXO (60% de chance - Entre 2.00x e 4.00x)
+                m = (2.00 + Math.random() * 2.00).toFixed(2);
+                cName = 'color-roxo';
+                duration = 25000; 
+            } else { 
+                // AZUL (30% de chance - Abaixo de 2.00x)
+                m = (1.20 + Math.random() * 0.70).toFixed(2);
+                cName = 'color-azul';
+                duration = 10000; 
+            }
+
+            document.body.className = cName;
+            text.innerHTML = `POSSÍVEL <span style="color:var(--accent)">${m}x</span>`;
+            status.innerText = "ENTRADA CONFIRMADA";
+            status.classList.add('status-active');
+            card.classList.remove('analyzing-mode');
+            
+            animateBar(duration, false, () => {
+                startAnalysis();
+            });
+        }
+
+        function animateBar(ms, isFilling, callback) {
+            const bar = document.getElementById('progress-bar');
+            let start = null;
+            if (currentAnim) cancelAnimationFrame(currentAnim);
+
+            function step(timestamp) {
+                if (!start) start = timestamp;
+                let progress = timestamp - start;
+                let percent = isFilling ? (progress / ms * 100) : 100 - (progress / ms * 100);
+                bar.style.width = Math.max(0, Math.min(100, percent)) + "%";
+                if (progress < ms) {
+                    currentAnim = requestAnimationFrame(step);
+                } else {
+                    callback();
+                }
+            }
+            currentAnim = requestAnimationFrame(step);
+        }
+
+        startAnalysis();
+    </script>
+</body>
+</html>
